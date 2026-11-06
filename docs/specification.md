@@ -32,6 +32,7 @@ Human readers gain from the same properties.
 | Folder rules: an `AGENTS.md` in any other folder | Rules that apply only to work inside that folder | Notice on a reading-room door |
 | Code, scripts, configuration, schemas and tests | Exact behaviour and commands. Documents link to them and never restate them | Primary sources |
 | Git history | Every earlier state, the record of events, and why each change was made | Closed archive |
+| Record collection: a collection of records | Facts git does not keep, such as uncommitted experiment results, each recorded as it happened | Archive of field notes |
 | Issue tracker | Pending work and open questions | Request register |
 | Agent memory | Tips specific to one agent tool, and transient conversation state; never project rules | A librarian's private notebook |
 
@@ -39,9 +40,12 @@ A `README.md` may describe a folder to people browsing the repository host, but 
 
 ## Writing documents
 
-- **Present only.** A document describes what is true now. It records no history, earlier states or decision dates;
-  git keeps them. When a past event still constrains the present, state the constraint in the present tense with a
-  one-line reason.
+- **Present only.** A document describes what is true now. It records nothing git keeps: earlier states of the
+  repository's files, the changes made to them, their dates and their reasons. When a past event still constrains the
+  present, state the constraint in the present tense with a one-line reason.
+- **Records of what git does not keep.** Facts that exist nowhere in the repository's history, such as experiment
+  results whose data is not committed, may be recorded as they happened. Each record is an item of a collection and
+  stays as written: a later result gets its own item. The collection's `AGENTS.md` says what its records hold.
 - **One fact, one place.** Each fact lives in one document, and other documents link to it. A generated copy, such as
   the catalog, is not a duplicate, because the script keeps it identical.
 - **One subject per document.** An agent reads a document in full, so a document covers one subject that a task needs

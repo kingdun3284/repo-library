@@ -29,7 +29,8 @@ read-when: When adopting repo-library in a repository, or upgrading a repository
 
 3. Audit what the repository and its agents already know, and move each piece to its place as the
    [specification](specification.md#where-knowledge-lives) describes:
-   - Delete history from documents. Rewrite a past event that still binds as a present-tense constraint with its reason.
+   - Delete from documents the history git keeps. Rewrite a past event that still binds as a present-tense constraint
+     with its reason. Move records of what git does not keep, such as experiment results, into a record collection.
    - Merge duplicated facts into the document that owns the subject, and link to it.
    - Split documents that mix subjects, and turn growing logs into collections.
    - Move rules that apply only inside one folder to that folder's `AGENTS.md`.
