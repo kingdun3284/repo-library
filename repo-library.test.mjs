@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { BEGIN, END, classify, main, parseCover, renderBlock, replaceBlock } from './repo-library.mjs'
+import { BEGIN, END, main, parseCover, replaceBlock } from './repo-library.mjs'
 
 const script = fileURLToPath(new URL('./repo-library.mjs', import.meta.url))
 const roots = []
@@ -32,69 +32,45 @@ function run(root, mode) {
   }
 }
 
-const cover = (readWhen, until) => `---\nread-when: ${readWhen}\n${until ? `until: ${until}\n` : ''}---\n\n# Title\n`
+const cover = (trigger) => `---\nread-when: ${trigger}\n---\n\n# Title\n`
 
-test('a cover yields its read-when and until', () => {
-  assert.deepEqual(parseCover(cover('Before changing the API.', 'The old API is removed.')), {
-    fields: { 'read-when': 'Before changing the API.', until: 'The old API is removed.' },
-  })
+test('a cover gives one nonempty reading condition', () => {
+  assert.deepEqual(parseCover(cover('Before deployment.')), { trigger: 'Before deployment.' })
+  assert.match(parseCover('# Title').error, /missing cover/)
+  assert.match(parseCover('---\n---').error, /no read-when/)
+  assert.match(parseCover('---\nread-when: A.').error, /not closed/)
+  assert.match(parseCover(cover('  ')).error, /empty/)
+  assert.match(parseCover(cover('A.\nread-when: B.')).error, /repeats/)
+  assert.match(parseCover(cover('A.\nuntil: Later.')).error, /expected only/)
 })
 
-test('a document without front matter has no cover', () => {
-  assert.match(parseCover('# Title\n').error, /missing cover/)
-})
-
-test('a cover needs read-when', () => {
-  assert.match(parseCover('---\nuntil: Later.\n---\n').error, /no read-when/)
-})
-
-test('a cover accepts only the known keys', () => {
-  assert.match(parseCover('---\nread-when: Always.\nupdated: 2026-01-01\n---\n').error, /unknown cover key "updated"/)
-})
-
-test('a cover rejects a repeated key', () => {
-  assert.match(parseCover('---\nread-when: A.\nread-when: B.\n---\n').error, /repeats "read-when"/)
-})
-
-test('a plain value that YAML would misread must be quoted', () => {
+test('quoted triggers preserve punctuation', () => {
   assert.match(parseCover(cover('Before deploys: API only.')).error, /quote this value/)
-  assert.deepEqual(parseCover(cover('"Before deploys: API only."')).fields, { 'read-when': 'Before deploys: API only.' })
-  assert.deepEqual(parseCover(cover("'It''s: quoted.'")).fields, { 'read-when': "It's: quoted." })
+  assert.equal(parseCover(cover('"Before deploys: API only."')).trigger, 'Before deploys: API only.')
+  assert.equal(parseCover(cover("'It''s: quoted.'")).trigger, "It's: quoted.")
 })
 
-test('collection items need no cover, and folder rules outside docs are listed separately', () => {
-  const files = [
-    'AGENTS.md',
-    'README.md',
-    'docs/guide.md',
-    'docs/parity/AGENTS.md',
-    'docs/parity/receipt.md',
-    'patches/AGENTS.md',
-    'patches/README.md',
-  ]
-  assert.deepEqual(classify(files), {
-    docs: ['docs/guide.md', 'docs/parity/AGENTS.md'],
-    folders: ['patches/AGENTS.md'],
+test('every document has its own entry, even next to a nested AGENTS.md', () => {
+  const root = repository({
+    'AGENTS.md': `${BEGIN}\n${END}\n`,
+    'README.md': '# Project',
+    'docs/parity/AGENTS.md': cover('When porting.'),
+    'docs/parity/receipt.md': '# Receipt',
+    'patches/AGENTS.md': cover('When patching.'),
+    'patches/README.md': '# Patches',
   })
-})
-
-test('the catalog shows each trigger with its document, a collection as its folder, and until when set', () => {
-  const block = renderBlock({
-    docs: [
-      { file: 'docs/guide.md', fields: { 'read-when': 'Before changing anything.' } },
-      { file: 'docs/parity/AGENTS.md', fields: { 'read-when': 'When porting a feature.', until: 'The port ends.' } },
-    ],
-    folders: [{ file: 'patches/AGENTS.md', fields: { 'read-when': 'When changing a patch.' } }],
-    command: 'node scripts/repo-library.mjs',
-  })
-  assert.ok(block.startsWith(BEGIN) && block.endsWith(END))
-  assert.match(block, /^- Before changing anything: \[`docs\/guide\.md`\]\(docs\/guide\.md\)$/m)
-  assert.match(
-    block,
-    /^- When porting a feature: \[`docs\/parity\/`\]\(docs\/parity\/AGENTS\.md\) \(temporary, until: The port ends\)$/m,
-  )
-  assert.match(block, /### Folder rules[\s\S]*- When changing a patch: \[`patches\/AGENTS\.md`\]/)
-  assert.match(block, /run `node scripts\/repo-library\.mjs write`/)
+  assert.match(run(root, 'write').output, /docs\/parity\/receipt\.md: missing cover/)
+  writeFileSync(path.join(root, 'docs/parity/receipt.md'), cover('When printing.'))
+  assert.equal(run(root, 'write').code, 0)
+  const text = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
+  for (const [trigger, file] of [
+    ['When porting.', 'docs/parity/AGENTS.md'],
+    ['When printing.', 'docs/parity/receipt.md'],
+    ['When patching.', 'patches/AGENTS.md'],
+  ]) {
+    assert.ok(text.includes(`- ${trigger} [\`${file}\`](${file})`))
+  }
+  assert.doesNotMatch(text, /README/)
 })
 
 test('the block replaces only the text between the markers', () => {
@@ -114,7 +90,7 @@ test('write fills the block from the covers and check then passes', () => {
   assert.equal(run(root, 'write').code, 0)
   const text = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
   assert.match(text, /^# Agent instructions\n\n<!-- repo-library:begin -->/)
-  assert.match(text, /- Before changing anything: \[`docs\/guide\.md`\]/)
+  assert.match(text, /- Before changing anything\. \[`docs\/guide\.md`\]/)
   assert.deepEqual(run(root, 'check'), { code: 0, output: 'repo-library: covers and catalog are up to date\n' })
 })
 
