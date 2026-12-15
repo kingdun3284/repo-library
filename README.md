@@ -1,6 +1,6 @@
 # repo-library
 
-A small [documentation standard](docs/specification.md) for agents and their collaborators.
-The [catalog](AGENTS.md#catalog) lets readers choose documents before loading them.
+Help agents and collaborators [choose what to read](AGENTS.md#catalog)
+and [design documentation around readers’ needs](docs/documentation-design.md).
 
-[Set up or upgrade repo-library](docs/adoption.md)
+[Set up or migrate a project](docs/adoption.md) · [Cover format](docs/specification.md)

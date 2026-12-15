@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { BEGIN, END, main, parseCover, replaceBlock } from './repo-library.mjs'
+import { BEGIN, EDITION, END, main, parseCover, replaceBlock } from './repo-library.mjs'
 
 const script = fileURLToPath(new URL('./repo-library.mjs', import.meta.url))
 const roots = []
@@ -129,4 +129,26 @@ test('ignored files stay out of the catalog', () => {
 
 test('an unknown command prints the usage', () => {
   assert.equal(main('list'), 2)
+})
+
+test('a project can adopt and adapt the design guide without syncing upstream', () => {
+  const guide = 'docs/documentation-design.md'
+  const original = readFileSync(new URL(guide, import.meta.url), 'utf8')
+  const root = repository({
+    'AGENTS.md': `Project rules\n${BEGIN}\n${END}\n`,
+    'scripts/repo-library.mjs': readFileSync(script, 'utf8'),
+    [guide]: original,
+  })
+  const local = mode => execFileSync('node', ['scripts/repo-library.mjs', mode], { cwd: root })
+  local('write')
+  const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
+  assert.ok(catalog.startsWith('Project rules\n'))
+  assert.ok(catalog.includes(`repo-library ${EDITION}`))
+  assert.ok(catalog.includes(`- ${parseCover(original).trigger} [\`${guide}\`](${guide})`))
+
+  const adapted = original + '\nLocal review practice.\n'
+  writeFileSync(path.join(root, guide), adapted)
+  local('check')
+  local('write')
+  assert.equal(readFileSync(path.join(root, guide), 'utf8'), adapted)
 })

@@ -1,8 +1,11 @@
 ---
-read-when: When writing documentation or changing the repo-library rules.
+read-when: When adding or changing a cover or maintaining the repo-library rules.
 ---
 
-# repo-library 4.0.0
+# repo-library 4.1.0
+
+**Design for the reader.** Before creating, changing or reviewing documentation,
+follow the [design guide](documentation-design.md).
 
 **Read only what you need.** Give the reader enough information to decide whether to open a document.
 Start every Markdown file under `docs/` and every nested `AGENTS.md` with a cover like this:
@@ -13,8 +16,9 @@ read-when: Before changing how refunds are calculated.
 ---
 ```
 
-Use one line naming the task that needs the document. The root `AGENTS.md` lists every condition
-and its file. Read matching documents in full. For a search result, check the cover first.
+The cover accepts only one field, `read-when`. Name the task in a single line.
+The root `AGENTS.md` lists each condition and its file. Read matching documents
+in full. For a search result, check the cover first.
 
 **Write only what is missing.** Link to the source that already explains a fact.
 If the code shows how refunds are rounded, document only the reason for that choice if it is missing.

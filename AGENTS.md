@@ -6,7 +6,7 @@ Change the script and its tests together and run `node --test`. When the rules o
 update `EDITION` and the specification together.
 
 <!-- repo-library:begin -->
-<!-- repo-library 4.0.0 | Regenerate with `node repo-library.mjs write`. -->
+<!-- repo-library 4.1.0 | Regenerate with `node repo-library.mjs write`. -->
 
 ## Catalog
 
@@ -15,6 +15,7 @@ update `EDITION` and the specification together.
 
 Start each Markdown file under `docs/` and each nested `AGENTS.md` with a `read-when` cover.
 
-- When adopting or upgrading repo-library. [`docs/adoption.md`](docs/adoption.md)
-- When writing documentation or changing the repo-library rules. [`docs/specification.md`](docs/specification.md)
+- When adopting repo-library or deciding how to migrate an existing project. [`docs/adoption.md`](docs/adoption.md)
+- Before designing, writing, modifying or reviewing documentation. [`docs/documentation-design.md`](docs/documentation-design.md)
+- When adding or changing a cover or maintaining the repo-library rules. [`docs/specification.md`](docs/specification.md)
 <!-- repo-library:end -->
