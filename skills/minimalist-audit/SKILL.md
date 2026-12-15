@@ -42,10 +42,12 @@ the reader needs to find or understand. Do not impose a sequence of actions.
 ## 3. Observe independent readers
 
 Spawn one fresh subagent per scenario with no inherited conversation.
-Give it the reader's request, entry point, safety boundaries and this protocol:
+Give it the request, entry point, relevant prior knowledge the reader
+already has, safety boundaries and this protocol:
 
-> Read the entry by itself. Wait for the result before choosing what to
-> open next. Read the catalog before opening documents it lists.
+> Read the supplied entry first, even if it is a catalogued document.
+> Wait for each result before choosing the next read. If you need another
+> document, consult the catalog first when available.
 > Return content from one file at a time. Do not parallelise reads or
 > batch previews. File listings and normal tools that scan multiple files
 > but return only status or diagnostics are allowed.

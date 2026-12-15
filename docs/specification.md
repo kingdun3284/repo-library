@@ -2,7 +2,7 @@
 read-when: When adding or changing a cover or maintaining the repo-library rules.
 ---
 
-# repo-library 4.1.2
+# repo-library 4.1.3
 
 **Design for the reader.** Before creating, changing or reviewing documentation,
 follow the [design guide](documentation-design.md).
@@ -12,11 +12,14 @@ Start every Markdown file under `docs/` and every nested `AGENTS.md` with a cove
 
 ```markdown
 ---
-read-when: Before changing how refunds are calculated.
+read-when: "Before editing API: refunds."
 ---
 ```
 
-The cover accepts only one field, `read-when`. Name the task in a single line.
+The cover accepts only one field, `read-when`. Name the task on one line.
+Quote the whole value if it contains a colon followed by a space, as above,
+or other YAML-sensitive punctuation such as a space followed by `#`.
+
 The root `AGENTS.md` lists each condition and its file. Read matching documents
 in full. For a search result, check the cover first.
 

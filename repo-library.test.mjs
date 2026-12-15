@@ -50,6 +50,22 @@ test('quoted triggers preserve punctuation', () => {
   assert.equal(parseCover(cover("'It''s: quoted.'")).trigger, "It's: quoted.")
 })
 
+test('the documented cover preserves punctuation in the generated catalog', () => {
+  const spec = readFileSync(new URL('./docs/specification.md', import.meta.url), 'utf8')
+  const example = spec.match(/```markdown\r?\n([\s\S]*?)```/)?.[1]
+  assert.ok(example, 'missing cover example in the specification')
+  const expected = JSON.parse(example.split(/\r?\n/)[1].slice('read-when: '.length))
+  assert.ok(expected.includes(': '))
+  const root = repository({
+    'AGENTS.md': `${BEGIN}\n${END}\n`,
+    'docs/api.md': example,
+  })
+  assert.equal(run(root, 'write').code, 0)
+  const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
+  assert.ok(catalog.includes('- ' + expected + ' [`docs/api.md`](docs/api.md)'))
+  assert.equal(run(root, 'check').code, 0)
+})
+
 test('every document has its own entry, even next to a nested AGENTS.md', () => {
   const root = repository({
     'AGENTS.md': `${BEGIN}\n${END}\n`,

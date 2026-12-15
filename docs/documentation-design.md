@@ -1,5 +1,5 @@
 ---
-read-when: Before designing, writing, modifying or reviewing documentation.
+read-when: "Before working on documentation: design, writing, revision or review."
 ---
 
 # Design for the reader
