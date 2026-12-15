@@ -5,11 +5,11 @@ description: Run a minimalist documentation audit with clean-context readers and
 
 # Minimalist audit
 
-Only audit reading paths against a defined outcome, such as installing a
-tool or answering a specific question. For open-ended exploration or
-familiarisation, reading everything is legitimate. Mark reading efficiency
-as **not applicable** and skip that scenario. Never invent an outcome to
-make a request auditable.
+Only audit scenarios where the reader has a specific
+task with a verifiable outcome.
+
+Exclude open-ended exploration and familiarisation.
+Do not invent tasks merely to make a scenario auditable.
 
 For each qualifying task, run both phases using the [design guide](../../docs/documentation-design.md)
 or the target project's `docs/documentation-design.md` if installed separately.
