@@ -6,7 +6,7 @@ Change the script and its tests together and run `node --test`. When the rules o
 update `EDITION` and the specification together.
 
 <!-- repo-library:begin -->
-<!-- repo-library 4.1.0 | Regenerate with `node repo-library.mjs write`. -->
+<!-- repo-library 4.1.1 | Regenerate with `node repo-library.mjs write`. -->
 
 ## Catalog
 

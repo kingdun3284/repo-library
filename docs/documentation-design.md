@@ -19,6 +19,10 @@ Create a document only when it fills a gap. Split one when different readers,
 purposes or reading times force people through unrelated material.
 Length alone is a poor reason to split.
 
+When different tasks require overlapping information, extract the shared
+knowledge into a reusable location. Let each reader access only the parts
+relevant to their task.
+
 Let the purpose determine the structure. For example:
 
 - For a procedure, follow the order of actions and decisions. Explain when
