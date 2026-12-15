@@ -185,3 +185,41 @@ test('the specification and committed catalog identify the current edition', () 
   const spec = readFileSync(new URL('./docs/specification.md', import.meta.url), 'utf8')
   assert.ok(spec.split(/\r?\n/).includes(`# repo-library ${EDITION}`))
 })
+
+test('a leading UTF-8 BOM is ignored without relaxing cover validation', () => {
+  for (const eol of ['\n', '\r\n']) {
+    const text = '\uFEFF' + cover('When editing.').replaceAll('\n', eol)
+    assert.deepEqual(parseCover(text), { trigger: 'When editing.' })
+  }
+  assert.match(parseCover('\uFEFF# No cover').error, /missing cover/)
+  assert.match(parseCover('\uFEFF' + cover('')).error, /empty/)
+})
+
+test('replacing a CRLF block keeps surrounding bytes and never doubles carriage returns', () => {
+  const text = `intro\r\n${BEGIN}\r\nold\r\n${END}\r\nfooter\n`
+  const block = `${BEGIN}\r\nnew\r\n${END}`
+  assert.equal(replaceBlock(text, block).text, text.replace('old', 'new'))
+})
+
+test('a CRLF checkout passes check and a real catalog update preserves CRLF', () => {
+  const root = repository({
+    'AGENTS.md': `\uFEFFLocal rules\n${BEGIN}\n${END}\nFooter\n`,
+    'docs/guide.md': cover('When editing.'),
+  })
+  const file = path.join(root, 'AGENTS.md')
+  assert.equal(run(root, 'write').code, 0)
+  const checkout = readFileSync(file, 'utf8').replaceAll('\n', '\r\n')
+  writeFileSync(file, checkout)
+  assert.equal(run(root, 'check').code, 0)
+  assert.match(run(root, 'write').output, /already up to date/)
+  assert.equal(readFileSync(file, 'utf8'), checkout)
+
+  const guide = path.join(root, 'docs/guide.md')
+  const changed = '\uFEFF' + cover('When reviewing.').replaceAll('\n', '\r\n')
+  writeFileSync(guide, changed)
+  assert.match(run(root, 'check').output, /out of date/)
+  assert.equal(run(root, 'write').code, 0)
+  assert.equal(readFileSync(file, 'utf8'), checkout.replace('When editing.', 'When reviewing.'))
+  assert.equal(readFileSync(guide, 'utf8'), changed)
+  assert.equal(run(root, 'check').code, 0)
+})

@@ -12,7 +12,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const EDITION = '4.2.0'
+export const EDITION = '4.2.1'
 export const BEGIN = '<!-- repo-library:begin -->'
 export const END = '<!-- repo-library:end -->'
 
@@ -46,7 +46,7 @@ function unquote(raw) {
 
 // Reads the front matter cover at the top of a document.
 export function parseCover(text) {
-  const lines = text.split(/\r?\n/)
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
   if (lines[0] !== '---') return { error: 'missing cover: the file must start with a --- front matter block' }
   const close = lines.indexOf('---', 1)
   if (close === -1) return { error: 'the cover is not closed with ---' }
@@ -90,7 +90,12 @@ export function replaceBlock(text, block) {
   if (text.indexOf(BEGIN, begin + 1) !== -1 || text.indexOf(END, end + 1) !== -1) {
     return { error: 'the block markers appear more than once' }
   }
-  return { text: text.slice(0, begin) + block + text.slice(end + END.length) }
+  const after = end + END.length
+  // Compare the managed block independently of checkout line endings.
+  const normalized = block.replaceAll('\r\n', '\n')
+  if (text.slice(begin, after).replaceAll('\r\n', '\n') === normalized) return { text }
+  const eol = text.match(/\r?\n/)?.[0] ?? '\n'
+  return { text: text.slice(0, begin) + normalized.replaceAll('\n', eol) + text.slice(after) }
 }
 
 // Builds the new AGENTS.md text for the repository at root, or lists what prevents it.
