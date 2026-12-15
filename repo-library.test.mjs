@@ -153,7 +153,9 @@ test('a project can adopt and adapt the design guide without syncing upstream', 
   assert.equal(readFileSync(path.join(root, guide), 'utf8'), adapted)
 })
 
-test('the specification identifies the edition used by the catalog', () => {
+test('the specification and committed catalog identify the current edition', () => {
+  const catalog = readFileSync(new URL('./AGENTS.md', import.meta.url), 'utf8')
+  assert.ok(catalog.includes(`<!-- repo-library ${EDITION} |`))
   const spec = readFileSync(new URL('./docs/specification.md', import.meta.url), 'utf8')
   assert.ok(spec.split(/\r?\n/).includes(`# repo-library ${EDITION}`))
 })

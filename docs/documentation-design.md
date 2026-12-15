@@ -23,14 +23,13 @@ When different tasks require overlapping information, extract the shared
 knowledge into a reusable location. Let each reader access only the parts
 relevant to their task.
 
-Let the purpose determine the structure. For example:
+Let the document's purpose determine its structure.
+Not every document is action-based.
 
-- For a procedure, follow the order of actions and decisions. Explain when
-  to take or skip a step, put warnings before the risk, and show how to
-  verify the result.
-- For a reference, organise entries by the terms readers will look up.
-- For a record, preserve the facts, context and rationale someone will need
-  to reconstruct what happened. Distinguish observations from decisions.
+For action-based documentation, follow the reader's
+sequence of actions and decisions. Explain when to take
+or skip a step, place cautions before the relevant action,
+and show how to verify the result.
 
 ## Walk the path again
 
