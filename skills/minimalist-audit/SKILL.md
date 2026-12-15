@@ -5,15 +5,21 @@ description: Run a minimalist documentation audit with clean-context readers and
 
 # Minimalist audit
 
-Read the [design guide](../../docs/documentation-design.md). If installed
-separately, use the target project's `docs/documentation-design.md`.
-Run both phases. Keep the audit read-only unless changes were requested.
+Only audit reading paths against a defined outcome, such as installing a
+tool or answering a specific question. For open-ended exploration or
+familiarisation, reading everything is legitimate. Mark reading efficiency
+as **not applicable** and skip that scenario. Never invent an outcome to
+make a request auditable.
+
+For each qualifying task, run both phases using the [design guide](../../docs/documentation-design.md)
+or the target project's `docs/documentation-design.md` if installed separately.
+Keep the audit read-only unless changes were requested.
 
 ## 1. Define and inspect the journeys
 
 Before inspecting the layout, record each reader's entry, prior knowledge,
 realistic request, observable success criteria and minimum information needed.
-Include a contrasting task that should skip some of the same material.
+Compare contrasting tasks when the scope includes them.
 
 Follow the links from each entry. Map the minimum information to files or
 sections. Record acceptable alternatives and conditional steps **before**
