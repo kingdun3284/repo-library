@@ -5,6 +5,8 @@
 Change the script and its tests together and run `node --test`. When the rules or generated block change,
 update `EDITION` and the specification together.
 
+To test what readers actually open, run the [minimalist audit](skills/minimalist-audit/SKILL.md).
+
 <!-- repo-library:begin -->
 <!-- repo-library 4.1.2 | Regenerate with `node repo-library.mjs write`. -->
 
