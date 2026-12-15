@@ -12,7 +12,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const EDITION = '4.1.3'
+export const EDITION = '4.2.0'
 export const BEGIN = '<!-- repo-library:begin -->'
 export const END = '<!-- repo-library:end -->'
 
@@ -71,7 +71,7 @@ export function renderBlock(entries, command) {
     '',
     '## Catalog',
     '',
-    '- Read matching documents in full. Skip the rest. For search hits, check `read-when` first.',
+    '- Before starting a task, read matching documents in full. Skip the rest. For search hits, check `read-when` first.',
     '- Write only what existing sources leave unexplained. Link to code or other documents instead of repeating them.',
     '',
     'Start each Markdown file under `docs/` and each nested `AGENTS.md` with a `read-when` cover.',

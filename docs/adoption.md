@@ -1,5 +1,5 @@
 ---
-read-when: When adopting repo-library or deciding how to migrate an existing project.
+read-when: When adopting repo-library, migrating a project or enabling its audit skill.
 ---
 
 # Set up or migrate a project
@@ -10,12 +10,10 @@ merge only the changes you want. Preserve local customisations.
 
 ## First adoption
 
-1. Create `scripts/` and `docs/` if missing. Copy [repo-library.mjs](../repo-library.mjs)
-   to `scripts/repo-library.mjs` and [the design guide](documentation-design.md)
-   to `docs/documentation-design.md`.
-2. Read the local design guide before editing documentation, including
-   `AGENTS.md`. Create the root `AGENTS.md` if missing. Place this pair once
-   where the catalog should appear. Keep project instructions outside it.
+1. Copy all three [project files](#project-files). Read the local design
+   guide before editing documentation, including `AGENTS.md`.
+2. Create the root `AGENTS.md` if missing. Place this pair once where the
+   catalog should appear. Keep project instructions outside it.
 
    ```markdown
    <!-- repo-library:begin -->
@@ -27,20 +25,38 @@ merge only the changes you want. Preserve local customisations.
 
 ## Manual migration
 
-Keep your current version if you need no changes. Otherwise, compare
-the selected files with your local copies before merging.
+Keep your version if you need no changes. For a full update, merge all
+three [project files](#project-files). For a selective update:
 
-- **Design guide only (4.x)** — Add [the design guide](documentation-design.md)
-  to `docs/documentation-design.md`. Keep your script and
-  [refresh and verify](#refresh-and-verify).
-- **Selected changes or full update** — Merge the changes you want from
-  [the script](../repo-library.mjs) and [the design guide](documentation-design.md)
-  into your project copies. Use the [first adoption](#first-adoption) paths
-  for missing files.
+- **Guide only (4.x)** — Add the [design guide](documentation-design.md)
+  at the same path. Keep your existing script.
+- **Audit skill** — Add the [skill](../.agents/skills/minimalist-audit/SKILL.md)
+  and its design guide. No generator upgrade is needed.
+- **Catalog rules** — Update [the script](../repo-library.mjs) and regenerate
+  the catalog to restore the instruction to read matching documents before
+  starting a task.
 
-If upgrading the script from 3.x, give each former collection item its own
-[cover](specification.md). Remove `until` from covers and move any
-still-relevant conditions into the document body.
+For **any generator upgrade from 2.x or 3.x**, including a full update,
+give each former collection item its own [cover](specification.md).
+Remove `until` from covers and move still-relevant conditions into the
+document body before regenerating.
+
+[Refresh and verify](#refresh-and-verify) the components you adopted.
+
+## Project files
+
+Create missing directories. Copy from the selected upstream revision.
+
+| Source | Target path |
+| --- | --- |
+| [Generator](../repo-library.mjs) | `scripts/repo-library.mjs` or your existing script path |
+| [Design guide](documentation-design.md) | `docs/documentation-design.md` |
+| [Audit skill](../.agents/skills/minimalist-audit/SKILL.md) | `.agents/skills/minimalist-audit/SKILL.md` |
+
+Codex and Cursor use the project skill directly. For Claude Code, link
+`.claude/skills/minimalist-audit` to `../../.agents/skills/minimalist-audit`
+from its parent directory. If links are unavailable, copy the skill directory
+there and refresh that copy when updating. Avoid duplicate registrations.
 
 ## Refresh and verify
 
@@ -52,6 +68,11 @@ node scripts/repo-library.mjs write
 node scripts/repo-library.mjs check
 ```
 
-If adopting the guide, confirm its reading condition appears in the root
-catalog and the link opens the local copy. Review the diff and commit the
-selected files with the refreshed catalog. Use `check` in CI to detect stale entries.
+If adopting the guide, check its local catalog link. The checker does
+not verify skill discovery. If adopting the skill, open a fresh
+session in the target project and run `$minimalist-audit` in Codex or
+`/minimalist-audit` in Claude Code with a concrete task to audit.
+Confirm the client loads the project copy and it can read the local guide.
+
+Review the diff. Commit the selected files, including any hidden skill paths.
+Use `check` in CI to detect stale entries.

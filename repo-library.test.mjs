@@ -147,19 +147,29 @@ test('an unknown command prints the usage', () => {
   assert.equal(main('list'), 2)
 })
 
-test('a project can adopt and adapt the design guide without syncing upstream', () => {
+test('full adoption keeps the skill and its local guide usable after catalog updates', () => {
+  const skill = '.agents/skills/minimalist-audit/SKILL.md'
+  const instructions = readFileSync(new URL(skill, import.meta.url), 'utf8')
   const guide = 'docs/documentation-design.md'
   const original = readFileSync(new URL(guide, import.meta.url), 'utf8')
   const root = repository({
     'AGENTS.md': `Project rules\n${BEGIN}\n${END}\n`,
     'scripts/repo-library.mjs': readFileSync(script, 'utf8'),
     [guide]: original,
+    [skill]: instructions,
   })
   const local = mode => execFileSync('node', ['scripts/repo-library.mjs', mode], { cwd: root })
   local('write')
   const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
   assert.ok(catalog.startsWith('Project rules\n'))
   assert.ok(catalog.includes(`repo-library ${EDITION}`))
+  assert.match(catalog, /Before starting a task, read matching documents in full/)
+  assert.doesNotMatch(catalog, /SKILL\.md/)
+  const installed = readFileSync(path.join(root, skill), 'utf8')
+  assert.match(installed, /^name: minimalist-audit$/m)
+  const link = installed.match(/\]\(([^)]+documentation-design\.md)\)/)?.[1]
+  assert.ok(link)
+  assert.equal(path.resolve(root, path.dirname(skill), link), path.join(root, guide))
   assert.ok(catalog.includes(`- ${parseCover(original).trigger} [\`${guide}\`](${guide})`))
 
   const adapted = original + '\nLocal review practice.\n'

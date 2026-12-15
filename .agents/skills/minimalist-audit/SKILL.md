@@ -12,8 +12,7 @@ Exclude open-ended exploration and familiarisation.
 Do not invent tasks merely to make a scenario auditable.
 
 For each qualifying task, run all three phases using the
-[design guide](../../docs/documentation-design.md)
-or the target project's `docs/documentation-design.md` if installed separately.
+[project design guide](../../../docs/documentation-design.md).
 Keep the audit read-only unless changes were requested.
 
 ## 1. Define and inspect the journeys
