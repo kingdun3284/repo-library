@@ -38,8 +38,8 @@ three [project files](#project-files). For a selective update:
 
 For **any generator upgrade from 2.x or 3.x**, including a full update,
 give each former collection item its own [cover](specification.md).
-Remove `until` from covers and move still-relevant conditions into the
-document body before regenerating.
+The catalog no longer uses `until`. Move any condition readers still
+need into the body. Other tools may keep using the field.
 
 [Refresh and verify](#refresh-and-verify) the components you adopted.
 

@@ -41,7 +41,51 @@ test('a cover gives one nonempty reading condition', () => {
   assert.match(parseCover('---\nread-when: A.').error, /not closed/)
   assert.match(parseCover(cover('  ')).error, /empty/)
   assert.match(parseCover(cover('A.\nread-when: B.')).error, /repeats/)
-  assert.match(parseCover(cover('A.\nuntil: Later.')).error, /expected only/)
+  assert.match(parseCover(cover('A.\ntitle: Test\nread-when: B.')).error, /repeats/)
+  assert.match(parseCover(cover('|\n  Multiple lines.')).error, /quote/)
+  assert.match(parseCover(cover('>\n  Multiple lines.')).error, /quote/)
+  assert.match(parseCover('---\nmetadata:\n  read-when: Nested.\n---').error, /no read-when/)
+  assert.match(parseCover('---\ntitle: Only\n---\nread-when: In body.').error, /no read-when/)
+})
+
+test('a plain reading condition cannot silently continue onto another line', () => {
+  assert.match(parseCover(cover('When editing payments\n  and refunds.')).error, /single-line/)
+  assert.match(parseCover(cover('When editing payments\n\n  and refunds.')).error, /single-line/)
+  assert.deepEqual(parseCover(cover('When editing.\n  # note\ninfo:\n  owner: Sam')), { trigger: 'When editing.' })
+})
+
+test('only the top-level read-when controls the catalog', () => {
+  const document = `---
+title: Refund policy
+# read-when: Comment
+tags:
+  - payments
+metadata:
+  read-when: Nested condition
+read-when: "When editing API: refunds."
+until: Legacy condition
+summary: |
+  read-when: Part of the summary
+---
+
+# Refunds
+`
+  const root = repository({
+    'AGENTS.md': `${BEGIN}\n${END}\n`,
+    'docs/refunds.md': document,
+  })
+  assert.equal(run(root, 'write').code, 0)
+  const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
+  assert.match(catalog, /- When editing API: refunds\. \[`docs\/refunds.md`\]/)
+  assert.doesNotMatch(catalog, /Refund policy|Legacy condition|Nested condition|Part of the summary/)
+  assert.equal(run(root, 'check').code, 0)
+  assert.equal(readFileSync(path.join(root, 'docs/refunds.md'), 'utf8'), document)
+})
+
+test('unrelated malformed metadata does not affect the reading condition', () => {
+  const source = '---\ntags: [broken\nread-when: When editing.\nother: "unclosed\n---'
+  assert.deepEqual(parseCover(source), { trigger: 'When editing.' })
+  assert.match(parseCover(source.replace('When editing.', '""')).error, /empty/)
 })
 
 test('quoted triggers preserve punctuation', () => {
@@ -54,7 +98,7 @@ test('the documented cover preserves punctuation in the generated catalog', () =
   const spec = readFileSync(new URL('./docs/specification.md', import.meta.url), 'utf8')
   const example = spec.match(/```markdown\r?\n([\s\S]*?)```/)?.[1]
   assert.ok(example, 'missing cover example in the specification')
-  const expected = JSON.parse(example.split(/\r?\n/)[1].slice('read-when: '.length))
+  const expected = JSON.parse(example.match(/^read-when: (.+)$/m)[1])
   assert.ok(expected.includes(': '))
   const root = repository({
     'AGENTS.md': `${BEGIN}\n${END}\n`,

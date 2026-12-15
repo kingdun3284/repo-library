@@ -2,21 +2,24 @@
 read-when: When adding or changing a cover or maintaining the repo-library rules.
 ---
 
-# repo-library 4.2.1
+# repo-library 4.3.0
 
 **Design for the reader.** Before creating, changing or reviewing documentation,
 follow the [design guide](documentation-design.md).
 
 **Read only what you need.** Give the reader enough information to decide whether to open a document.
-Start every Markdown file under `docs/` and every nested `AGENTS.md` with a cover like this:
+In every Markdown file under `docs/` and every nested `AGENTS.md`, add `read-when`
+to the existing YAML front matter or create a block at the top:
 
 ```markdown
 ---
+title: Refund API
 read-when: "Before editing API: refunds."
 ---
 ```
 
-The cover accepts only one field, `read-when`. Name the task on one line.
+Use exactly one unindented `read-when:` line with a nonempty condition.
+Only this field is required. Other metadata is ignored, not validated.
 Quote the whole value if it contains a colon followed by a space, as above,
 or other YAML-sensitive punctuation such as a space followed by `#`.
 

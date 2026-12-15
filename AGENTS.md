@@ -11,7 +11,7 @@ Verify both remote refs. Never move an existing release tag.
 To test what readers actually open, run the [minimalist audit](.agents/skills/minimalist-audit/SKILL.md).
 
 <!-- repo-library:begin -->
-<!-- repo-library 4.2.1 | Regenerate with `node repo-library.mjs write`. -->
+<!-- repo-library 4.3.0 | Regenerate with `node repo-library.mjs write`. -->
 
 ## Catalog
 
