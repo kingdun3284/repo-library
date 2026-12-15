@@ -1,6 +1,6 @@
 ---
 name: minimalist-audit
-description: Run a minimalist documentation audit with clean-context readers and session traces. Use to test documentation navigation, not ordinary writing or layout advice.
+description: Run a minimalist documentation audit with clean-context readers and session traces. Use to audit reader journeys and the necessity of individual statements.
 ---
 
 # Minimalist audit
@@ -11,7 +11,8 @@ task with a verifiable outcome.
 Exclude open-ended exploration and familiarisation.
 Do not invent tasks merely to make a scenario auditable.
 
-For each qualifying task, run both phases using the [design guide](../../docs/documentation-design.md)
+For each qualifying task, run all three phases using the
+[design guide](../../docs/documentation-design.md)
 or the target project's `docs/documentation-design.md` if installed separately.
 Keep the audit read-only unless changes were requested.
 
@@ -23,11 +24,22 @@ Compare contrasting tasks when the scope includes them.
 
 Follow the links from each entry. Map the minimum information to files or
 sections. Record acceptable alternatives and conditional steps **before**
-testing. Flag missing links, repeated facts, misplaced cautions and content
-that serves no reader. Distinguish the upstream repository from what an
-adopting project actually receives.
+testing. Flag missing links and distinguish upstream material from what
+an adopting project actually receives.
 
-## 2. Observe independent readers
+## 2. Audit content line by line
+
+Review every section and sentence in scope, including instructions in
+lists, tables and examples. Treat wrapped lines as one statement.
+For each, identify who needs it, why here and what removal would cost.
+Check for gaps, duplication and misplaced information.
+
+For procedural content, list the actions and decisions first. Map each
+statement to the step it supports, including prerequisites, conditions,
+cautions and verification. For other content, judge how it serves what
+the reader needs to find or understand. Do not impose a sequence of actions.
+
+## 3. Observe independent readers
 
 Spawn one fresh subagent per scenario with no inherited conversation.
 Give it the reader's request, entry point, safety boundaries and this protocol:
@@ -63,6 +75,7 @@ If clean sessions or traces are unavailable, report the affected checks as
 unverified. Retain the static findings. For an ambiguous detour, repeat
 with a new reader before attributing it to the documentation.
 
-Lead with the verdict. For each material gap, show where the reader got
-stuck, the cost and the smallest useful change. After a fix, rerun the
-affected scenario with fresh context.
+Lead with the verdict. For the content review, report only issues unless
+a full line-by-line account was requested. Cite the file and line range,
+the affected action or reader need, the cost and the smallest useful
+change. After a fix, rerun the affected scenario with fresh context.
