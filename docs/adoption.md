@@ -71,7 +71,7 @@ node scripts/repo-library.mjs check
 If adopting the guide, check its local catalog link. The checker does
 not verify skill discovery. If adopting the skill, open a fresh
 session in the target project and run `$minimalist-audit` in Codex or
-`/minimalist-audit` in Claude Code with a concrete task to audit.
+`/minimalist-audit` in Claude Code on a reference document or a concrete task.
 Confirm the client loads the project copy and it can read the local guide.
 
 Review the diff. Commit the selected files, including any hidden skill paths.

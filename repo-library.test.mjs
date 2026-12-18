@@ -218,9 +218,12 @@ test('full adoption keeps the skill and its local guide usable after catalog upd
 
   const adapted = original + '\nLocal review practice.\n'
   writeFileSync(path.join(root, guide), adapted)
+  const localSkill = instructions + '\nLocal audit practice.\n'
+  writeFileSync(path.join(root, skill), localSkill)
   local('check')
   local('write')
   assert.equal(readFileSync(path.join(root, guide), 'utf8'), adapted)
+  assert.equal(readFileSync(path.join(root, skill), 'utf8'), localSkill)
 })
 
 test('the specification and committed catalog identify the current edition', () => {

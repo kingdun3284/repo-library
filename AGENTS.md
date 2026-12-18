@@ -8,10 +8,11 @@ update `EDITION` and the specification together. Regenerate the catalog and run
 `v<EDITION>` tag on the tested release commit and push it with the branch.
 Verify both remote refs. Never move an existing release tag.
 
-To test what readers actually open, run the [minimalist audit](.agents/skills/minimalist-audit/SKILL.md).
+Run the [minimalist audit](.agents/skills/minimalist-audit/SKILL.md) to review
+procedures and references or test what readers actually open.
 
 <!-- repo-library:begin -->
-<!-- repo-library 4.3.0 | Regenerate with `node repo-library.mjs write`. -->
+<!-- repo-library 4.4.0 | Regenerate with `node repo-library.mjs write`. -->
 
 ## Catalog
 
