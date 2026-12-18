@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, test } from 'node:test'
@@ -192,35 +192,47 @@ test('an unknown command prints the usage', () => {
 })
 
 test('full adoption keeps the skill and its local guide usable after catalog updates', () => {
-  const skill = '.agents/skills/minimalist-audit/SKILL.md'
-  const instructions = readFileSync(new URL(skill, import.meta.url), 'utf8')
+  const directory = '.agents/skills/minimalist-audit'
+  const skill = path.join(directory, 'SKILL.md')
   const guide = 'docs/documentation-design.md'
   const original = readFileSync(new URL(guide, import.meta.url), 'utf8')
   const root = repository({
     'AGENTS.md': `Project rules\n${BEGIN}\n${END}\n`,
     'scripts/repo-library.mjs': readFileSync(script, 'utf8'),
     [guide]: original,
-    [skill]: instructions,
   })
+  cpSync(new URL(directory, import.meta.url), path.join(root, directory), { recursive: true })
   const local = mode => execFileSync('node', ['scripts/repo-library.mjs', mode], { cwd: root })
   local('write')
   const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
   assert.ok(catalog.startsWith('Project rules\n'))
   assert.ok(catalog.includes(`repo-library ${EDITION}`))
   assert.match(catalog, /Before starting a task, read matching documents in full/)
-  assert.doesNotMatch(catalog, /SKILL\.md/)
+  assert.doesNotMatch(catalog, /\.agents\/skills/)
   const installed = readFileSync(path.join(root, skill), 'utf8')
   assert.match(installed, /^name: minimalist-audit$/m)
-  const link = installed.match(/\]\(([^)]+documentation-design\.md)\)/)?.[1]
-  assert.ok(link)
-  assert.equal(path.resolve(root, path.dirname(skill), link), path.join(root, guide))
+  const links = Array.from(installed.matchAll(/\]\(([^)]+)\)/g),
+    match => path.resolve(root, directory, match[1]))
+  assert.ok(links.includes(path.join(root, guide)))
+  for (const name of ['procedure.md', 'reference.md']) {
+    const instructions = path.join(root, directory, 'references', name)
+    assert.ok(links.includes(instructions))
+    assert.match(readFileSync(instructions, 'utf8'), /\]\(reader-test\.md\)/)
+  }
+  const protocol = path.join(directory, 'references/reader-test.md')
+  const expected = readFileSync(new URL(protocol, import.meta.url), 'utf8')
+  assert.ok(expected.trim())
+  assert.equal(readFileSync(path.join(root, protocol), 'utf8'), expected)
   assert.ok(catalog.includes(`- ${parseCover(original).trigger} [\`${guide}\`](${guide})`))
 
   const adapted = original + '\nLocal review practice.\n'
   writeFileSync(path.join(root, guide), adapted)
+  const localSkill = installed + '\nLocal audit practice.\n'
+  writeFileSync(path.join(root, skill), localSkill)
   local('check')
   local('write')
   assert.equal(readFileSync(path.join(root, guide), 'utf8'), adapted)
+  assert.equal(readFileSync(path.join(root, skill), 'utf8'), localSkill)
 })
 
 test('the specification and committed catalog identify the current edition', () => {

@@ -10,9 +10,10 @@ merge only the changes you want. Preserve local customisations.
 
 ## First adoption
 
-1. Copy all three [project files](#project-files). Read the local design
-   guide before editing documentation, including `AGENTS.md`.
-2. Create the root `AGENTS.md` if missing. Place this pair once where the
+1. Copy all three [project components](#project-components).
+2. Read the local design guide before editing documentation, including `AGENTS.md`.
+3. Create the root `AGENTS.md` if missing.
+4. Place this pair once where the
    catalog should appear. Keep project instructions outside it.
 
    ```markdown
@@ -20,19 +21,19 @@ merge only the changes you want. Preserve local customisations.
    <!-- repo-library:end -->
    ```
 
-3. Add [covers](specification.md) to the remaining documents in scope.
-   Then [refresh and verify](#refresh-and-verify).
+5. Add [covers](specification.md) to the remaining documents in scope.
+6. [Refresh and verify](#refresh-and-verify).
 
 ## Manual migration
 
 Keep your version if you need no changes. For a full update, merge all
-three [project files](#project-files). For a selective update:
+three [project components](#project-components). For a selective update:
 
-- **Guide only (4.x)** — Add the [design guide](documentation-design.md)
+- **Guide only (4.x)**. Add the [design guide](documentation-design.md)
   at the same path. Keep your existing script.
-- **Audit skill** — Add the [skill](../.agents/skills/minimalist-audit/SKILL.md)
-  and its design guide. No generator upgrade is needed.
-- **Catalog rules** — Update [the script](../repo-library.mjs) and regenerate
+- **Audit skill**. Copy the entire [skill directory](../.agents/skills/minimalist-audit/)
+  and the design guide. No generator upgrade is needed.
+- **Catalog rules**. Update [the script](../repo-library.mjs) and regenerate
   the catalog to restore the instruction to read matching documents before
   starting a task.
 
@@ -43,7 +44,7 @@ need into the body. Other tools may keep using the field.
 
 [Refresh and verify](#refresh-and-verify) the components you adopted.
 
-## Project files
+## Project components
 
 Create missing directories. Copy from the selected upstream revision.
 
@@ -51,7 +52,7 @@ Create missing directories. Copy from the selected upstream revision.
 | --- | --- |
 | [Generator](../repo-library.mjs) | `scripts/repo-library.mjs` or your existing script path |
 | [Design guide](documentation-design.md) | `docs/documentation-design.md` |
-| [Audit skill](../.agents/skills/minimalist-audit/SKILL.md) | `.agents/skills/minimalist-audit/SKILL.md` |
+| [Audit skill including references](../.agents/skills/minimalist-audit/) | `.agents/skills/minimalist-audit/` |
 
 Codex and Cursor use the project skill directly. For Claude Code, link
 `.claude/skills/minimalist-audit` to `../../.agents/skills/minimalist-audit`
@@ -71,8 +72,9 @@ node scripts/repo-library.mjs check
 If adopting the guide, check its local catalog link. The checker does
 not verify skill discovery. If adopting the skill, open a fresh
 session in the target project and run `$minimalist-audit` in Codex or
-`/minimalist-audit` in Claude Code with a concrete task to audit.
-Confirm the client loads the project copy and it can read the local guide.
+`/minimalist-audit` in Claude Code on a reference document or a concrete task.
+Confirm the client loads the project copy, the local design guide and the
+applicable instructions under `references/`.
 
 Review the diff. Commit the selected files, including any hidden skill paths.
 Use `check` in CI to detect stale entries.
