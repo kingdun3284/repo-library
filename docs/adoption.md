@@ -5,8 +5,19 @@ read-when: When adopting repo-library, migrating a project or enabling its audit
 # Set up or migrate a project
 
 Use Git and Node.js 20 or later. Work from the target repository root.
-Check each destination before copying. If it exists, compare first and
-merge only the changes you want. Preserve local customisations.
+Check each destination before copying. If it exists, compare it with the
+upstream version and preserve local work as described below.
+
+## Project rules
+
+Keep upstream components unchanged. Add project requirements in the root
+`AGENTS.md` outside the catalog block or in project documents with
+[covers](specification.md) that tell readers when the rules apply.
+
+If you customised a component, move your additions into those project
+files once before replacing it. If a project requirement conflicts with
+an upstream rule, reconsider whether that rule applies to every project.
+Resolve the conflict without a local override.
 
 ## First adoption
 
@@ -26,8 +37,9 @@ merge only the changes you want. Preserve local customisations.
 
 ## Manual migration
 
-Keep your version if you need no changes. For a full update, merge all
-three [project components](#project-components). For a selective update:
+Keep your version if you need no changes. To update, replace the selected
+[project components](#project-components) with exact copies from upstream.
+Select all three for a full update or choose by need.
 
 - **Guide only (4.x)**. Add the [design guide](documentation-design.md)
   at the same path. Keep your existing script.
@@ -73,8 +85,8 @@ If adopting the guide, check its local catalog link. The checker does
 not verify skill discovery. If adopting the skill, open a fresh
 session in the target project and run `$minimalist-audit` in Codex or
 `/minimalist-audit` in Claude Code on a reference document or a concrete task.
-Confirm the client loads the project copy, the local design guide and the
-applicable instructions under `references/`.
+Confirm the client loads the project copy, the design guide, applicable
+project rules and the relevant instructions under `references/`.
 
 Review the diff. Commit the selected files, including any hidden skill paths.
 Use `check` in CI to detect stale entries.

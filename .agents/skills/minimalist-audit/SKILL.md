@@ -8,7 +8,9 @@ description: Audit procedures and references statement by statement. Test reader
 Keep the audit read-only unless changes were requested. Resolve links
 relative to each file's real location after following symlinks.
 
-1. Read the [design guide](../../../docs/documentation-design.md).
+1. Read the project's `AGENTS.md` if present. Use its catalog, when available,
+   to find applicable rules. Read them in full alongside the
+   [design guide](../../../docs/documentation-design.md).
 2. Before inspecting the layout, classify each reader need in the request
    as a task or a reference need. Never invent tasks for testing.
 3. Load only the applicable instructions for each purpose,
@@ -21,8 +23,8 @@ relative to each file's real location after following symlinks.
 5. Check every part for human readability even when an agent succeeds.
    Look for passages that force rereading. Check for buried main points,
    long chains of clauses and ideas scattered across several bullets.
-6. Verify claims against implementation and approved decisions, flagging
-   conflicts and anything that cannot be verified.
+6. Verify each claim against the authoritative sources for its subject.
+   Flag conflicts and anything you cannot verify.
 7. For independent purposes in one document, including mixed procedures and
    references, propose a split showing what goes where and how to link the parts.
 8. Lead with the verdict. Report human readability separately from

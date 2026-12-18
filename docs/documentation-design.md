@@ -42,7 +42,7 @@ read-when: "Before working on documentation: design, writing, revision or review
   prior knowledge reveals gaps, backtracking and unrelated reading.
 - Every file, section and statement needs a reason to be here. If removing
   it costs the reader nothing, omit it or combine it with a related point.
-- Claims must agree with the implementation and approved decisions.
-  Conflicts need explicit review before either source is treated as correct.
+- Check each claim against the authoritative sources for its subject.
+  Flag conflicting evidence and anything you cannot verify.
 - A useful finding identifies where the reader gets stuck, what it costs
   them and the smallest change that would help.
