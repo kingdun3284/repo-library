@@ -10,14 +10,17 @@ upstream version and preserve local work as described below.
 
 ## Project rules
 
-Keep upstream components unchanged. Add project requirements in the root
-`AGENTS.md` outside the catalog block or in project documents with
-[covers](specification.md) that tell readers when the rules apply.
+Keep upstream components unchanged. Add project requirements without
+overriding upstream rules. Use the root `AGENTS.md` outside the catalog
+block or project documents with [covers](specification.md) that tell
+readers when the rules apply.
 
 If you customised a component, move your additions into those project
-files once before replacing it. If a project requirement conflicts with
-an upstream rule, reconsider whether that rule applies to every project.
-Resolve the conflict without a local override.
+files once before replacing it.
+
+If a project rule conflicts with an upstream rule, ask whether the upstream
+rule applies to every project. If it does, adjust the project rule.
+Otherwise, propose a change in repo-library.
 
 ## First adoption
 
