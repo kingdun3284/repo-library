@@ -20,6 +20,15 @@ read-when: "Before working on documentation: design, writing, revision or review
 - Shared information belongs in one authoritative place. Link directly to
   the relevant part, including code that already explains the behaviour.
 
+## How much to write
+
+- Start with the simplest wording that covers common uses.
+- Check it against realistic common cases and any consequential exceptions
+  in the requirements. What would readers decide, do or understand in each?
+- Where readers could reasonably misinterpret a point, make a wrong decision
+  or miss a requirement, add only enough to close that gap. Recheck the cases.
+  Expand later as new requirements or evidence reveal further gaps.
+
 ## Structure
 
 - Use simple, direct sentences. Lead each step or bullet with its main
