@@ -12,7 +12,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const EDITION = '4.7.0'
+export const EDITION = '4.7.1'
 export const BEGIN = '<!-- repo-library:begin -->'
 export const END = '<!-- repo-library:end -->'
 

@@ -34,9 +34,8 @@ relative to each file's real location after following symlinks.
    references, propose a split showing what goes where and how to link the parts.
 9. Lead with the verdict. Report human readability separately from
    accuracy and task success. Any readability issue prevents a pass.
-10. For content, list only issues unless a full account was requested.
-    For each finding, cite the file and line range, explain exactly what
-    trips the reader up and suggest the smallest change that would help.
-    For any proposed addition, give a concrete case, the consequence of
-    leaving the gap and the least detail needed to close it.
+10. For content, list only issues unless asked for a full account.
+    For each issue, cite the file and line range, explain what trips the
+    reader up and suggest the smallest fix. If adding detail, show a
+    concrete case and what goes wrong without it.
 11. After fixes, repeat affected checks with fresh context for reader tests.
