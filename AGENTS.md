@@ -17,7 +17,7 @@ Verify both remote refs. Never move an existing release tag.
    no warranted fixes remain.
 
 <!-- repo-library:begin -->
-<!-- repo-library 4.6.0 | Regenerate with `node repo-library.mjs write`. -->
+<!-- repo-library 4.7.1 | Regenerate with `node repo-library.mjs write`. -->
 
 ## Catalog
 

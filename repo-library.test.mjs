@@ -220,6 +220,8 @@ test('replacing upstream components keeps project rules and the audit links inta
   assert.match(catalog, /Before starting a task, read matching documents in full/)
   assert.doesNotMatch(catalog, /\.agents\/skills/)
   const installed = readFileSync(path.join(root, skill), 'utf8')
+  assert.equal(readFileSync(path.join(root, guide), 'utf8'), original)
+  assert.equal(installed, readFileSync(new URL(skill, import.meta.url), 'utf8'))
   assert.match(installed, /^name: minimalist-audit$/m)
   const links = Array.from(installed.matchAll(/\]\(([^)]+)\)/g),
     match => path.resolve(root, directory, match[1]))

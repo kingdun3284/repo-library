@@ -2,7 +2,7 @@
 read-when: When adding or changing a cover or maintaining the repo-library rules.
 ---
 
-# repo-library 4.6.0
+# repo-library 4.7.1
 
 **Design for the reader.** Before creating, changing or reviewing documentation,
 follow the [design guide](documentation-design.md) and applicable project rules.
