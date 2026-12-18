@@ -18,10 +18,16 @@ relative to each file's real location after following symlinks.
    every section and sentence, including lists, tables and examples. Treat
    wrapped lines as one statement. Check clarity, relevance, placement, ease
    of isolated updates and duplication across documents and code.
-5. Verify claims against implementation and approved decisions, flagging
+5. Check every part for human readability even when an agent succeeds.
+   Look for passages that force rereading. Check for buried main points,
+   long chains of clauses and ideas scattered across several bullets.
+6. Verify claims against implementation and approved decisions, flagging
    conflicts and anything that cannot be verified.
-6. For independent purposes in one document, including mixed procedures and
+7. For independent purposes in one document, including mixed procedures and
    references, propose a split showing what goes where and how to link the parts.
-7. Report the verdict first. For content, list only issues unless a full
-   account was requested. Cite file and line range for each finding.
-8. After fixes, repeat affected checks with fresh context for reader tests.
+8. Lead with the verdict. Report human readability separately from
+   accuracy and task success. Any readability issue prevents a pass.
+9. For content, list only issues unless a full account was requested.
+   For each finding, cite the file and line range, explain exactly what
+   trips the reader up and suggest the smallest change that would help.
+10. After fixes, repeat affected checks with fresh context for reader tests.
