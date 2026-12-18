@@ -13,7 +13,8 @@ read-when: "Before working on documentation: design, writing, revision or review
   For example, a refund procedure can explain why a limit applies. A table
   of limits for all payment methods belongs in a separate reference.
 - Conditions, reasons, examples and exceptions belong with the action or
-  point they clarify. Length alone is no reason to split.
+  point they clarify. State when each exception applies and what it changes.
+  Length alone is no reason to split.
 - An existing location works if it reaches the same reader at the right
   time. A new document must fill a gap.
 - Shared information belongs in one authoritative place. Link directly to
@@ -21,13 +22,18 @@ read-when: "Before working on documentation: design, writing, revision or review
 
 ## Structure
 
+- Use simple, direct sentences. Lead each step or bullet with its main
+  point and keep only details that support it.
+- Readers with the expected prior knowledge should understand each point
+  in place, without untangling nested conditions or piecing it together
+  from several bullets.
+- Use precise names so people and agents can apply the same rule consistently.
 - An action-based document follows the reader's decisions and actions,
   one action per step. Conditions explain when to take or skip it, cautions
   precede the action and verification shows how to recognise success.
 - A reference document uses bullet points grouped by what readers need to
-  look up or understand. Each bullet conveys one core message. Keep its
-  supporting details beside it so the point can be understood and updated
-  independently.
+  look up or understand. Give each bullet one idea that can be
+  updated independently.
 
 ## Review criteria
 

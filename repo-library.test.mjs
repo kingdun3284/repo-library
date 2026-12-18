@@ -237,7 +237,8 @@ test('full adoption keeps the skill and its local guide usable after catalog upd
 
 test('the specification and committed catalog identify the current edition', () => {
   const catalog = readFileSync(new URL('./AGENTS.md', import.meta.url), 'utf8')
-  assert.ok(catalog.includes(`<!-- repo-library ${EDITION} |`))
+  const header = `<!-- repo-library ${EDITION} | Regenerate with \`node repo-library.mjs write\`. -->`
+  assert.ok(catalog.split(/\r?\n/).includes(header))
   const spec = readFileSync(new URL('./docs/specification.md', import.meta.url), 'utf8')
   assert.ok(spec.split(/\r?\n/).includes(`# repo-library ${EDITION}`))
 })
