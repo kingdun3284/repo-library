@@ -2,10 +2,12 @@
 read-when: When adding or changing a cover or maintaining the repo-library rules.
 ---
 
-# repo-library 4.5.0
+# repo-library 4.6.0
 
 **Design for the reader.** Before creating, changing or reviewing documentation,
-follow the [design guide](documentation-design.md).
+follow the [design guide](documentation-design.md) and applicable project rules.
+repo-library contains only rules that apply across projects. Keep additional
+[project requirements](adoption.md#project-rules) separate.
 
 **Read only what you need.** Give the reader enough information to decide whether to open a document.
 In every Markdown file under `docs/` and every nested `AGENTS.md`, add `read-when`

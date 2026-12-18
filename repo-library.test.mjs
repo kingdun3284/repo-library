@@ -191,21 +191,31 @@ test('an unknown command prints the usage', () => {
   assert.equal(main('list'), 2)
 })
 
-test('full adoption keeps the skill and its local guide usable after catalog updates', () => {
+test('replacing upstream components keeps project rules and the audit links intact', () => {
   const directory = '.agents/skills/minimalist-audit'
   const skill = path.join(directory, 'SKILL.md')
   const guide = 'docs/documentation-design.md'
   const original = readFileSync(new URL(guide, import.meta.url), 'utf8')
+  const policy = 'docs/review.md'
+  const rules = cover('Before reviewing documentation.') + '\nLocal review practice.\n'
   const root = repository({
     'AGENTS.md': `Project rules\n${BEGIN}\n${END}\n`,
     'scripts/repo-library.mjs': readFileSync(script, 'utf8'),
-    [guide]: original,
+    [policy]: rules,
+    [guide]: cover('Before writing documentation.'),
+    [skill]: 'Previous audit skill',
   })
-  cpSync(new URL(directory, import.meta.url), path.join(root, directory), { recursive: true })
   const local = mode => execFileSync('node', ['scripts/repo-library.mjs', mode], { cwd: root })
   local('write')
+
+  cpSync(new URL(guide, import.meta.url), path.join(root, guide))
+  cpSync(new URL(directory, import.meta.url), path.join(root, directory), { recursive: true })
+  local('write')
+  local('check')
+  assert.equal(readFileSync(path.join(root, policy), 'utf8'), rules)
   const catalog = readFileSync(path.join(root, 'AGENTS.md'), 'utf8')
   assert.ok(catalog.startsWith('Project rules\n'))
+  assert.ok(catalog.includes(`- ${parseCover(rules).trigger} [\`${policy}\`](${policy})`))
   assert.ok(catalog.includes(`repo-library ${EDITION}`))
   assert.match(catalog, /Before starting a task, read matching documents in full/)
   assert.doesNotMatch(catalog, /\.agents\/skills/)
@@ -224,15 +234,6 @@ test('full adoption keeps the skill and its local guide usable after catalog upd
   assert.ok(expected.trim())
   assert.equal(readFileSync(path.join(root, protocol), 'utf8'), expected)
   assert.ok(catalog.includes(`- ${parseCover(original).trigger} [\`${guide}\`](${guide})`))
-
-  const adapted = original + '\nLocal review practice.\n'
-  writeFileSync(path.join(root, guide), adapted)
-  const localSkill = installed + '\nLocal audit practice.\n'
-  writeFileSync(path.join(root, skill), localSkill)
-  local('check')
-  local('write')
-  assert.equal(readFileSync(path.join(root, guide), 'utf8'), adapted)
-  assert.equal(readFileSync(path.join(root, skill), 'utf8'), localSkill)
 })
 
 test('the specification and committed catalog identify the current edition', () => {
