@@ -214,12 +214,15 @@ test('full adoption keeps the skill and its local guide usable after catalog upd
   const links = Array.from(installed.matchAll(/\]\(([^)]+)\)/g),
     match => path.resolve(root, directory, match[1]))
   assert.ok(links.includes(path.join(root, guide)))
-  const procedure = path.join(root, directory, 'references/procedure.md')
-  const reference = path.join(root, directory, 'references/reference.md')
-  assert.ok(links.includes(procedure))
-  assert.ok(links.includes(reference))
-  assert.match(readFileSync(reference, 'utf8'), /\]\(procedure\.md#reader-test\)/)
-  assert.match(readFileSync(procedure, 'utf8'), /^## Reader test$/m)
+  for (const name of ['procedure.md', 'reference.md']) {
+    const instructions = path.join(root, directory, 'references', name)
+    assert.ok(links.includes(instructions))
+    assert.match(readFileSync(instructions, 'utf8'), /\]\(reader-test\.md\)/)
+  }
+  const protocol = path.join(directory, 'references/reader-test.md')
+  const expected = readFileSync(new URL(protocol, import.meta.url), 'utf8')
+  assert.ok(expected.trim())
+  assert.equal(readFileSync(path.join(root, protocol), 'utf8'), expected)
   assert.ok(catalog.includes(`- ${parseCover(original).trigger} [\`${guide}\`](${guide})`))
 
   const adapted = original + '\nLocal review practice.\n'
