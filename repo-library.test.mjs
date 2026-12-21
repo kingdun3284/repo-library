@@ -229,7 +229,10 @@ test('replacing upstream components keeps project rules and the audit links inta
   for (const name of ['procedure.md', 'reference.md']) {
     const instructions = path.join(root, directory, 'references', name)
     assert.ok(links.includes(instructions))
-    assert.match(readFileSync(instructions, 'utf8'), /\]\(reader-test\.md\)/)
+    const source = new URL(directory + '/references/' + name, import.meta.url)
+    const contents = readFileSync(instructions, 'utf8')
+    assert.equal(contents, readFileSync(source, 'utf8'))
+    assert.match(contents, /\]\(reader-test\.md\)/)
   }
   const protocol = path.join(directory, 'references/reader-test.md')
   const expected = readFileSync(new URL(protocol, import.meta.url), 'utf8')
