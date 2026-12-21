@@ -5,7 +5,8 @@
    from testing. Static review applies even without a testable task.
 2. Record each selected scenario's reader needs and success criteria
    before inspecting the layout, as specified in the reader test.
-3. Compare contrasting tasks when in scope.
+3. Compare contrasting tasks when in scope. Check whether a reader on
+   one path must load instructions for another.
 4. Outline the reader's actions and decisions in order, checking for one
    action per step.
 5. Map each statement to its step, including prerequisites, conditions,

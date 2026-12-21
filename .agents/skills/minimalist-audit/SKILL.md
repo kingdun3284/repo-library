@@ -14,6 +14,8 @@ relative to each file's real location after following symlinks.
 2. Before inspecting the layout, classify each reader need in the request
    as a task or a reference need. Identify realistic common cases and
    consequential exceptions from the requirements. Never invent tasks for testing.
+   For each case, identify what the reader needs and what belongs only
+   to other tasks, modes or later steps.
 3. Load only the applicable instructions for each purpose,
    [procedure](references/procedure.md) or [reference](references/reference.md).
    Load the other guide if its purpose emerges during review.
@@ -21,6 +23,9 @@ relative to each file's real location after following symlinks.
    useful, compare the simplest alternative with the original for each case.
    Prefer it only if it remains accurate, covers every requirement and
    preserves the intended reader outcomes.
+   Check what the reader must load, including automatic instructions and
+   unrelated sections inside required files. A short routing cue can be
+   necessary even when the procedure it points to is irrelevant.
 5. Audit every part under its own instructions and the design guide. Cover
    every section and sentence, including lists, tables and examples. Treat
    wrapped lines as one statement. Check clarity, relevance, placement, ease
@@ -32,8 +37,9 @@ relative to each file's real location after following symlinks.
    Flag conflicts and anything you cannot verify.
 8. For independent purposes in one document, including mixed procedures and
    references, propose a split showing what goes where and how to link the parts.
-9. Lead with the verdict. Report human readability separately from
-   accuracy and task success. Any readability issue prevents a pass.
+9. Lead with the verdict. Assess readability, accuracy, task success and
+   reading efficiency separately. A correct result cannot excuse a
+   readability problem or avoidable loading. Either prevents a pass.
 10. For content, list only issues unless asked for a full account.
     For each issue, cite the file and line range, explain what trips the
     reader up and suggest the smallest fix. If adding detail, show a
